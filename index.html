@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colegio Montano Cortijo - Pizarra Digital de Planificaciones: Teatro (Quinto Primaria)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            montano: {
+              navy: '#15368A',
+              darkNavy: '#0F2766',
+              mediumBlue: '#3B66B3',
+              hoverBlue: '#2F5599',
+              gold: '#FACC15',
+              goldHover: '#EAB308',
+              bg: '#F1F5F9',
+              text: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #334155;
+    }
+
+    /* Tarjeta institucional */
+    .montano-card {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      border-left: 6px solid #15368A;
+      box-shadow: 0 4px 14px rgba(15, 39, 102, 0.08);
+    }
+
+    /* Pestañas estilo carpeta institucional */
+    .tab-btn {
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
+    }
+
+    .tab-active {
+      background-color: #FACC15;
+      color: #15368A;
+      border-bottom: 4px solid #15368A;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .tab-inactive {
+      background-color: #3B66B3;
+      color: #FFFFFF;
+      border-bottom: 4px solid transparent;
+    }
+
+    .tab-inactive:hover {
+      background-color: #2F5599;
+    }
+
+    /* Estilos de impresión limpios */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .montano-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1;
+        border-left: 6px solid #15368A !important;
+        break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+      header {
+        background-color: #15368A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ENCABEZADO INSTITUCIONAL SUPERIOR -->
+  <header class="bg-[#15368A] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      
+      <!-- Izquierda: Escudo Oficial y Nombre del Colegio -->
+      <div class="flex items-center gap-3.5 w-full lg:w-auto justify-center lg:justify-start">
+        <div class="flex-shrink-0 bg-white rounded-xl px-2 py-1.5 shadow-md border border-white/90 flex items-center justify-center" style="width: 72px; height: 82px;">
+          <svg viewBox="0 0 240 276" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escudo Oficial Colegio Montano Cortijo">
+            <defs>
+              <linearGradient id="cmcOuterBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284C7"/>
+                <stop offset="50%" stop-color="#0A4D9C"/>
+                <stop offset="100%" stop-color="#1E40AF"/>
+              </linearGradient>
+              <linearGradient id="cmcGoldFill" x1="20%" y1="5%" x2="80%" y2="95%">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="35%" stop-color="#FACC15"/>
+                <stop offset="80%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#D97706"/>
+              </linearGradient>
+              <linearGradient id="cmcRibbonBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#07255A"/>
+                <stop offset="28%" stop-color="#0B3B82"/>
+                <stop offset="50%" stop-color="#10408A"/>
+                <stop offset="72%" stop-color="#0B3B82"/>
+                <stop offset="100%" stop-color="#07255A"/>
+              </linearGradient>
+              <filter id="cmcShadow" x="-12%" y="-12%" width="124%" height="124%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#07255A" flood-opacity="0.28"/>
+              </filter>
+              <path id="cmcRibbonCurve" d="M 30,174 Q 120,204 210,174"/>
+            </defs>
+
+            <path d="M 32,18 Q 120,34 208,18 L 208,120 C 208,176 158,208 120,222 C 82,208 32,176 32,120 Z"
+                  fill="url(#cmcOuterBlue)" filter="url(#cmcShadow)"/>
+            <path d="M 40,27 Q 120,42 200,27 L 200,119 C 200,169 154,199 120,212 C 86,199 40,169 40,119 Z"
+                  fill="#FFFFFF"/>
+            <path d="M 46,34 Q 120,48 194,34 L 194,118 C 194,163 151,191 120,203 C 89,191 46,163 46,118 Z"
+                  fill="#B45309"/>
+            <path d="M 49,37 Q 120,50 191,37 L 191,117 C 191,160 150,187 120,199 C 90,187 49,160 49,117 Z"
+                  fill="url(#cmcGoldFill)"/>
+            <path d="M 52,40 Q 120,52 188,40 L 188,88 Q 120,104 52,88 Z"
+                  fill="#FEF9C3" opacity="0.45"/>
+
+            <g filter="url(#cmcShadow)" transform="translate(0, 2) rotate(-2.5 120 112)">
+              <g fill="#0A4D9C" stroke="#0A4D9C" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+              <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="3">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+              <g fill="#0A4D9C">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+            </g>
+
+            <g filter="url(#cmcShadow)">
+              <polygon points="18,148 44,158 38,180 15,168" fill="#051B42"/>
+              <polygon points="222,148 196,158 202,180 225,168" fill="#051B42"/>
+              <path d="M 18,148 Q 120,185 222,148 L 217,179 Q 120,216 23,179 Z"
+                    fill="url(#cmcRibbonBlue)" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="8.6" letter-spacing="0.45">
+                <textPath href="#cmcRibbonCurve" startOffset="50%" text-anchor="middle">EXCELENCIA HUMANA, ACADÉMICA Y FÍSICA</textPath>
+              </text>
+            </g>
+
+            <g fill="#0A4D9C">
+              <polygon points="62,230 64.4,235.5 70.4,236 65.8,239.9 67.2,245.7 62,242.6 56.8,245.7 58.2,239.9 53.6,236 59.6,235.5"/>
+              <polygon points="91,230 93.4,235.5 99.4,236 94.8,239.9 96.2,245.7 91,242.6 85.8,245.7 87.2,239.9 82.6,236 88.6,235.5"/>
+              <polygon points="120,230 122.4,235.5 128.4,236 123.8,239.9 125.2,245.7 120,242.6 114.8,245.7 116.2,239.9 111.6,236 117.6,235.5"/>
+              <polygon points="149,230 151.4,235.5 157.4,236 152.8,239.9 154.2,245.7 149,242.6 143.8,245.7 145.2,239.9 140.6,236 146.6,235.5"/>
+              <polygon points="178,230 180.4,235.5 186.4,236 181.8,239.9 183.2,245.7 178,242.6 172.8,245.7 174.2,239.9 169.6,236 175.6,235.5"/>
+            </g>
+
+            <text x="120" y="271" text-anchor="middle" fill="#0A4D9C"
+                  font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="27" letter-spacing="2.8">
+              CORTIJO
+            </text>
+          </svg>
+        </div>
+        <div class="text-center lg:text-left">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight uppercase text-white">
+            COLEGIO MONTANO CORTIJO
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold italic text-[#FACC15]">
+            Pizarra Digital • Planificaciones Diarias — Expresión Artística
+          </p>
+        </div>
+      </div>
+
+      <!-- Centro: Caja de Metadatos del Curso -->
+      <div class="bg-[#0F2766]/85 border border-white/15 rounded-lg px-4 py-2 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-xs sm:text-sm shadow-inner w-full lg:w-auto">
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Curso:</span>
+          <span class="text-white font-medium ml-1">Expresión Artística (Teatro)</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Grado:</span>
+          <span class="text-white font-medium ml-1">Quinto Primaria</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Docente:</span>
+          <span class="text-white font-medium ml-1">Miss Rebeca Sian</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Periodo:</span>
+          <span class="text-white font-bold ml-1">55 minutos</span>
+        </div>
+      </div>
+
+      <!-- Derecha: Botón Pantalla Completa -->
+      <div class="no-print flex-shrink-0">
+        <button id="fullscreenBtn" onclick="toggleFullScreen()" class="bg-[#FACC15] hover:bg-[#EAB308] text-[#15368A] font-bold italic text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow transition flex items-center gap-2 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span id="fullscreenText">Pantalla Completa</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- BARRA DE PESTAÑAS PRINCIPALES Y TEMPORIZADOR DE PIZARRA -->
+  <div class="bg-[#E2E8F0]/80 border-b border-slate-300 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-2 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      
+      <!-- Pestañas Principales -->
+      <nav class="flex flex-wrap gap-2" aria-label="Navegación de Planificaciones">
+      <!-- Pestañas Principales -->
+      <nav class="flex flex-wrap gap-2" aria-label="Navegación de Planificaciones">
+        <button id="tab-teatro" onclick="switchTab('teatro')" class="tab-btn tab-active px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          TEATRO (CLASES 1–14)
+        </button>
+        <button id="tab-evaluacion-teatro" onclick="switchTab('evaluacion-teatro')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          EVALUACIÓN TEATRO
+        </button>
+        <button id="tab-recuperacion" onclick="switchTab('recuperacion')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          RECUPERACIÓN
+        </button>
+        <button id="tab-imprimir" onclick="switchTab('imprimir')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          VISTA COMPLETA / IMPRIMIR
+        </button>
+      </nav>
+
+      <!-- Temporizador Rápido de Pizarra Digital (55 min o por momento) -->
+      <div class="bg-white border border-slate-300 rounded-xl px-3 py-1.5 flex items-center justify-between sm:justify-start gap-2.5 shadow-2xs">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-[#15368A]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#3B66B3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Reloj de Clase:</span>
+        </div>
+        <span id="timerDisplay" class="font-mono font-extrabold text-sm sm:text-base text-[#15368A] bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">55:00</span>
+        <div class="flex items-center gap-1">
+          <button onclick="toggleTimer()" id="timerToggleBtn" class="bg-[#15368A] hover:bg-[#0F2766] text-[#FACC15] text-xs font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+            Iniciar
+          </button>
+          <button onclick="resetTimer(55)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-2 py-1 rounded-lg transition cursor-pointer" title="Reiniciar a 55 minutos">
+            55m
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== VISTA 1: PLANES DE DANZA (CLASES 1 A 14) ==================== -->
+    <section id="view-teatro" class="space-y-5">
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col gap-3 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded-md">
+              ÁREA • TEATRO
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">
+              Selecciona la clase en orden (1–7 Desarrollo | 8–14 Ensayos):
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleShowAll('teatro')" id="btn-all-teatro" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-[#15368A] text-[#15368A] hover:bg-blue-50 transition cursor-pointer">
+              Ver todas (14 clases)
+            </button>
+          </div>
+        </div>
+
+        <!-- Botones numerados Clase 1 a Clase 14 -->
+        <div id="teatro-selector-bar" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2"></div>
+      </div>
+
+      <!-- Contenedor de la Tarjeta de Planificación de Teatro -->
+      <div id="teatro-plan-container" class="space-y-6"></div>
+    </section>
+
+
+    <section id="view-evaluacion-teatro" class="space-y-8 hidden">
+      <div class="montano-card p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-6">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-0.5 rounded">ÁREA TEATRO</span>
+              <span class="text-xs font-bold text-slate-500 uppercase">Quinto Primaria • 14 Clases Dosificadas</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold italic uppercase text-[#15368A] tracking-tight">
+              EVALUACIÓN DE TEATRO — DISTRIBUCIÓN DE 100 PUNTOS
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase shadow-sm self-start sm:self-auto">
+            Total Teatro: 100 Puntos
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 mb-5 leading-relaxed bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
+          El punteo de <strong>Teatro</strong> se distribuye en <strong>cuatro proyectos de 25 puntos cada uno</strong> (100 pts totales). Cada práctica escénica y sesión de ensayo se evalúa con su rúbrica física archivada dentro del portafolio junto con el libreto subrayado de la obra:
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#15368A] text-white uppercase italic text-xs">
+                <th class="py-3.5 px-4 font-extrabold w-52 border-r border-white/15 text-[#FACC15]">Proyecto (25 pts c/u)</th>
+                <th class="py-3.5 px-4 font-extrabold border-r border-white/15">¿Qué se evalúa y en qué clase se realiza?</th>
+                <th class="py-3.5 px-4 font-extrabold w-60 text-[#FACC15]">Desglose de Punteo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <!-- Proyecto 1 Teatro -->
+              <tr class="hover:bg-blue-50/30 transition">
+                <td class="py-4 px-4 border-r border-slate-200 align-top bg-slate-50/60">
+                  <div class="font-extrabold italic uppercase text-[#15368A]">1. Aplicación Práctica</div>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-[#15368A] text-[#FACC15] text-xs font-extrabold">25 Puntos</span>
+                </td>
+                <td class="py-4 px-4 border-r border-slate-200 align-top text-slate-700 leading-relaxed space-y-2">
+                  <p>Demostración y ejecución individual o grupal en clase de los conceptos, técnicas y habilidades teatrales evaluadas mediante rúbrica en <strong>5 prácticas clave</strong>:</p>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li><strong>Clase 2 — Asociación de efectos escénicos cotidianos:</strong> Recreación de postales diarias con movimientos expresivos y efectos sonoros en vivo.</li>
+                    <li><strong>Clase 3 — Conceptualización de la creación escénica:</strong> Representación de mini-diálogo asumiendo roles de dramaturgo/a, actor/actriz y público.</li>
+                    <li><strong>Clase 5 — Interpretación de personajes:</strong> Caracterización mediante postura corporal, expresión facial y matices de voz.</li>
+                    <li><strong>Clase 6 — Trabajo sobre el escenario:</strong> Aplicación de reglas escénicas (apertura al público, niveles y escucha activa) en equipo.</li>
+                    <li><strong>Clase 7 — Organización y montaje de escenas teatrales:</strong> Reto de montaje escénico integrando personajes, uso del espacio y elementos escénicos.</li>
+                  </ul>
+                </td>
+                <td class="py-4 px-4 align-top bg-blue-50/30 text-slate-800 space-y-1.5">
+                  <div class="font-bold text-[#15368A] text-xs uppercase">Valor por práctica (5 pts c/u):</div>
+                  <ul class="space-y-1 text-xs">
+                    <li>• <strong>Práctica Clase 2:</strong> 5 puntos</li>
+                    <li>• <strong>Práctica Clase 3:</strong> 5 puntos</li>
+                    <li>• <strong>Práctica Clase 5:</strong> 5 puntos</li>
+                    <li>• <strong>Práctica Clase 6:</strong> 5 puntos</li>
+                    <li>• <strong>Práctica Clase 7:</strong> 5 puntos</li>
+                  </ul>
+                  <div class="pt-1.5 border-t border-slate-200 font-extrabold text-[#15368A] text-xs">Subtotal: 25 pts</div>
+                  <div class="mt-2 bg-white border border-blue-200 border-l-4 border-l-[#3B66B3] rounded p-2 text-[11px] text-slate-700 leading-snug">
+                    <strong class="text-[#15368A]">Nota:</strong> Cada rúbrica calificada durante la clase se archiva en el portafolio.
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Proyecto 2 Teatro -->
+              <tr class="hover:bg-blue-50/30 transition">
+                <td class="py-4 px-4 border-r border-slate-200 align-top bg-slate-50/60">
+                  <div class="font-extrabold italic uppercase text-[#15368A]">2. Portafolio</div>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-[#15368A] text-[#FACC15] text-xs font-extrabold">25 Puntos</span>
+                </td>
+                <td class="py-4 px-4 border-r border-slate-200 align-top text-slate-700 leading-relaxed space-y-2">
+                  <p>Recopilación física y ordenada en su folder de las hojas de trabajo, libreto subrayado y ficha de personaje elaborados en clase:</p>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li><strong>Clase 1 — Hoja de trabajo <em>"Los 5 signos y efectos escénicos"</em>:</strong> Mapa conceptual ilustrado de sonido, luces/atmósfera visual, movimiento, espacio y tiempo.</li>
+                    <li><strong>Clase 4 — Hoja de trabajo <em>"Detective de los signos teatrales"</em>:</strong> Identificación de signos teatrales (vestuario, utilería, escenografía, gesto, sonido) y su función en escena.</li>
+                    <li><strong>Clase 8 — Hoja de trabajo <em>"Acta de reparto y ficha de mi personaje"</em>:</strong> Registro de obra, personaje asignado y retrato de vestuario.</li>
+                    <li><strong>Clase 9 — Libreto subrayado + Hoja <em>"Mapa dramático del guion"</em>:</strong> Guion con diálogos subrayados, acotaciones rodeadas e identificación de escenas y acciones.</li>
+                    <li><strong>Presentación del Folder Completo:</strong> Folder decorado, emplasticado, identificado y limpio al finalizar, conteniendo <strong>todas las hojas entregadas en total</strong> (4 evidencias + libreto + 5 rúbricas prácticas + 6 rúbricas de ensayos).</li>
+                  </ul>
+                </td>
+                <td class="py-4 px-4 align-top bg-blue-50/30 text-slate-800 space-y-1.5">
+                  <div class="font-bold text-[#15368A] text-xs uppercase">Valor por evidencia:</div>
+                  <ul class="space-y-1 text-xs">
+                    <li>• <strong>5 signos escénicos (C1):</strong> 5 puntos</li>
+                    <li>• <strong>Detective signos teatrales (C4):</strong> 5 puntos</li>
+                    <li>• <strong>Acta reparto y personaje (C8):</strong> 5 puntos</li>
+                    <li>• <strong>Libreto + Mapa dramático (C9):</strong> 5 puntos</li>
+                    <li>• <strong>Folder decorado, emplasticado e identificado (con todas las hojas/rúbricas):</strong> 5 puntos</li>
+                  </ul>
+                  <div class="pt-1.5 border-t border-slate-200 font-extrabold text-[#15368A] text-xs">Subtotal: 25 pts</div>
+                </td>
+              </tr>
+
+              <!-- Proyecto 3 Teatro -->
+              <tr class="hover:bg-amber-50/40 transition bg-amber-50/20">
+                <td class="py-4 px-4 border-r border-slate-200 align-top bg-amber-50/60">
+                  <div class="font-extrabold italic uppercase text-[#15368A]">3. Ensayos (6 Sesiones)</div>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-[#15368A] text-[#FACC15] text-xs font-extrabold">25 Puntos</span>
+                </td>
+                <td class="py-4 px-4 border-r border-slate-200 align-top text-slate-700 leading-relaxed space-y-2">
+                  <p>Evaluación continua del proceso de montaje teatral, memorización progresiva y trabajo en equipo en las <strong>Clases 9, 10, 11, 12, 13 y 14</strong> (con selección y reparto en Clase 8):</p>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li><strong>Clase 9 (Ensayo 1):</strong> Lectura y comprensión del guion (escenas, personajes y acciones) en lectura dramatizada de mesa.</li>
+                    <li><strong>Clase 10 (Ensayo 2):</strong> Ensayo de diálogos, expresión vocal, gestos y movimientos de los personajes en pie.</li>
+                    <li><strong>Clase 11 (Ensayo 3):</strong> Organización de las escenas y trazos/desplazamientos en el espacio escénico.</li>
+                    <li><strong>Clase 12 (Ensayo 4):</strong> Preparación e integración de vestuario base, utilería, escenografía y sonido.</li>
+                    <li><strong>Clase 13 (Ensayo 5 — Ensayo general):</strong> Ensayo general completo coordinando trabajo en equipo y detalles escénicos sin detenerse.</li>
+                    <li><strong>Clase 14 (Ensayo 6 — Preparación final):</strong> Repaso final de escenas, proyección vocal, ritmo dramático y cierre escénico (venia).</li>
+                  </ul>
+                </td>
+                <td class="py-4 px-4 align-top bg-amber-50/50 text-slate-800 space-y-1.5">
+                  <div class="font-bold text-[#15368A] text-xs uppercase">Valor por ensayo:</div>
+                  <ul class="space-y-1 text-xs">
+                    <li>• <strong>Ensayo 1 (Clase 9):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 2 (Clase 10):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 3 (Clase 11):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 4 (Clase 12):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 5 (Clase 13):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 6 (Clase 14):</strong> 5 puntos</li>
+                  </ul>
+                  <div class="pt-1.5 border-t border-amber-200 font-extrabold text-[#15368A] text-xs">Subtotal: 25 pts</div>
+                  <div class="mt-2 bg-white border border-amber-300 border-l-4 border-l-[#FACC15] rounded p-2 text-[11px] text-slate-700 leading-snug">
+                    <strong class="text-[#15368A]">Nota:</strong> Las hojas de rúbrica de los ensayos se archivan en el portafolio; las notas se actualizan conforme se trabajan las sesiones.
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Proyecto 4 Teatro -->
+              <tr class="hover:bg-blue-50/30 transition">
+                <td class="py-4 px-4 border-r border-slate-200 align-top bg-slate-50/60">
+                  <div class="font-extrabold italic uppercase text-[#15368A]">4. Presentación Final</div>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-[#FACC15] text-[#15368A] text-xs font-extrabold">25 Puntos</span>
+                </td>
+                <td class="py-4 px-4 border-r border-slate-200 align-top text-slate-700 leading-relaxed space-y-1.5">
+                  <p><strong>Puesta en escena final (fecha posterior a las 14 clases):</strong> Representación teatral completa de la obra frente al público.</p>
+                  <p class="text-xs text-slate-600">Se califica: caracterización de personaje (5 pts), proyección vocal y dicción sin libreto (5 pts), manejo del espacio escénico (5 pts), trabajo en equipo y ritmo (5 pts) y vestuario/utilería y disciplina (5 pts).</p>
+                </td>
+                <td class="py-4 px-4 align-top bg-blue-50/30 text-slate-800 space-y-1.5">
+                  <div class="font-bold text-[#15368A] text-xs uppercase">Evaluación de cierre:</div>
+                  <p class="text-xs">• <strong>Obra teatral final:</strong> 25 puntos</p>
+                  <div class="pt-1.5 border-t border-slate-200 font-extrabold text-[#15368A] text-xs">Total Teatro: 100 pts</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- LISTADO FINAL DE CONTROL DE NOTAS - TEATRO (100 PTS) -->
+        <div class="mt-6 bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200 mb-4">
+            <h3 class="text-sm sm:text-base font-extrabold italic uppercase text-[#15368A]">
+              LISTADO FINAL DE ACTIVIDADES Y PUNTEO — TEATRO QUINTO PRIMARIA (100 PUNTOS)
+            </h3>
+            <span class="inline-block bg-[#FACC15] text-[#15368A] text-xs font-extrabold italic uppercase px-3 py-1 rounded-md self-start sm:self-auto">
+              Suma Verificada = 100 Pts
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <div class="font-extrabold text-[#15368A] uppercase mb-1.5 border-b border-slate-100 pb-1">1. Aplicación Práctica (25 pts)</div>
+              <ul class="space-y-1 text-slate-700">
+                <li class="flex justify-between"><span>1. Práctica Clase 2 (Rúbrica)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>2. Práctica Clase 3 (Rúbrica)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>3. Práctica Clase 5 (Rúbrica)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>4. Práctica Clase 6 (Rúbrica)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>5. Práctica Clase 7 (Rúbrica)</span><strong>5 pts</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <div class="font-extrabold text-[#15368A] uppercase mb-1.5 border-b border-slate-100 pb-1">2. Portafolio Completo (25 pts)</div>
+              <ul class="space-y-1 text-slate-700">
+                <li class="flex justify-between"><span>6. 5 signos escénicos (C1)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>7. Detective signos teatrales (C4)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>8. Acta reparto y personaje (C8)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>9. Libreto + Mapa dramático (C9)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>10. Folder + todas las hojas/rúbricas</span><strong>5 pts</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <div class="font-extrabold text-[#15368A] uppercase mb-1.5 border-b border-slate-100 pb-1">3. Ensayos (25 pts)</div>
+              <ul class="space-y-1 text-slate-700">
+                <li class="flex justify-between"><span>11. Ensayo 1 — C9 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>12. Ensayo 2 — C10 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>13. Ensayo 3 — C11 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>14. Ensayo 4 — C12 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>15. Ensayo 5 — C13 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>16. Ensayo 6 — C14 (Rúbrica)</span><strong>5 pts</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col justify-between">
+              <div>
+                <div class="font-extrabold text-[#15368A] uppercase mb-1.5 border-b border-slate-100 pb-1">4. Presentación Final (25 pts)</div>
+                <ul class="space-y-1 text-slate-700">
+                  <li class="flex justify-between"><span>17. Obra Teatral Final</span><strong>25 pts</strong></li>
+                </ul>
+              </div>
+              <div class="mt-3 pt-2 border-t-2 border-[#15368A] flex justify-between items-center text-sm font-extrabold text-[#15368A]">
+                <span>TOTAL TEATRO:</span>
+                <span class="bg-[#15368A] text-[#FACC15] px-2.5 py-0.5 rounded">100 PTS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== VISTA 3: RECUPERACIÓN (TEATRO) ==================== -->
+    <section id="view-recuperacion" class="space-y-6 hidden">
+      <div id="rec-block-teatro" class="montano-card p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-0.5 rounded">ÁREA TEATRO</span>
+              <span class="text-xs font-bold text-slate-500 uppercase">Quinto Primaria • Nivelación por Proyecto</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold italic uppercase text-[#15368A] tracking-tight">
+              ACTIVIDADES DE RECUPERACIÓN — TEATRO (25 PUNTOS POR PROYECTO)
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase shadow-sm self-start sm:self-auto">
+            4 Proyectos Recuperables
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
+          El estudiante realizará únicamente la actividad correspondiente al <strong>proyecto o proyectos pendientes de aprobación</strong> en el área de Teatro. Cada actividad equivale a <strong>25 puntos</strong> y se evalúa mediante rúbrica física archivada en su portafolio:
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Recuperación Proyecto 1 Teatro -->
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded">
+                  Proyecto 1 • Aplicación Práctica (25 pts)
+                </span>
+                <span class="bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  Prepara en Casa • Presenta en Clase
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#15368A]">
+                Monólogo Breve Caracterizado con Signos Teatrales y Efectos Cotidianos
+              </h3>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>1. Caracterización de personaje:</strong> Prepara una intervención teatral de 1 minuto interpretando un personaje definido (postura corporal, gestos faciales y cambio de voz).</li>
+                <li><strong>2. Signos teatrales y efectos sonoros:</strong> Utiliza 2 objetos de utilería con intención dramática y 2 efectos sonoros cotidianos producidos en vivo.</li>
+                <li><strong>3. Reglas escénicas:</strong> Mantiene apertura hacia el público (posición tres cuartos) y proyección vocal clara durante toda la escena.</li>
+              </ul>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <div class="font-extrabold text-[#15368A] uppercase">Criterios de Evaluación (25 pts):</div>
+              <p class="text-slate-600">• Caracterización física y vocal del personaje (8 pts) • Uso intencionado de 2 objetos de utilería (6 pts) • Producción de 2 efectos sonoros cotidianos en vivo (6 pts) • Apertura al público y proyección vocal (5 pts).</p>
+            </div>
+          </div>
+
+          <!-- Recuperación Proyecto 2 Teatro -->
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded">
+                  Proyecto 2 • Portafolio (25 pts)
+                </span>
+                <span class="bg-blue-100 text-[#15368A] border border-blue-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  Portafolio Escénico en Casa
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#15368A]">
+                Carpeta Creativa de Diseño Escénico y Creación Teatral
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                El estudiante elabora y entrega en su folder decorado, identificado y emplasticado las <strong>5 actividades completas</strong> que integran el portafolio de recuperación:
+              </p>
+              <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-[#15368A] text-white uppercase italic text-[11px]">
+                      <th class="py-2 px-2.5 border-r border-white/15 w-10 text-center text-[#FACC15]">No.</th>
+                      <th class="py-2 px-2.5 border-r border-white/15 w-36">Actividad</th>
+                      <th class="py-2 px-2.5 border-r border-white/15">Descripción</th>
+                      <th class="py-2 px-2.5 w-16 text-center text-[#FACC15]">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 text-slate-700">
+                    <tr>
+                      <td class="py-2 px-2.5 border-r border-slate-200 text-center font-bold text-[#15368A]">1</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200 font-bold text-[#15368A]">Diseño de ambiente escénico</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200">Inventar una escena y describir cómo utilizaría el sonido, la iluminación, el movimiento, el espacio y el tiempo para transmitir una emoción.</td>
+                      <td class="py-2 px-2.5 text-center font-extrabold text-[#15368A]">5 pts.</td>
+                    </tr>
+                    <tr class="bg-slate-50/70">
+                      <td class="py-2 px-2.5 border-r border-slate-200 text-center font-bold text-[#15368A]">2</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200 font-bold text-[#15368A]">Propuesta de montaje</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200">Dibujar una escena teatral e identificar al menos 5 elementos escénicos (vestuario, utilería, escenografía, gestos y sonido), explicando su función.</td>
+                      <td class="py-2 px-2.5 text-center font-extrabold text-[#15368A]">5 pts.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-2.5 border-r border-slate-200 text-center font-bold text-[#15368A]">3</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200 font-bold text-[#15368A]">Construcción de personaje</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200">Crear un personaje original, incluyendo nombre, características físicas, personalidad, vestuario y forma de expresarse.</td>
+                      <td class="py-2 px-2.5 text-center font-extrabold text-[#15368A]">5 pts.</td>
+                    </tr>
+                    <tr class="bg-slate-50/70">
+                      <td class="py-2 px-2.5 border-r border-slate-200 text-center font-bold text-[#15368A]">4</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200 font-bold text-[#15368A]">Creación de una escena</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200">Escribir una escena teatral corta que contenga personajes, diálogos, acotaciones, acciones y al menos dos escenas o momentos diferenciados.</td>
+                      <td class="py-2 px-2.5 text-center font-extrabold text-[#15368A]">5 pts.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-2.5 border-r border-slate-200 text-center font-bold text-[#15368A]">5</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200 font-bold text-[#15368A]">Presentación y justificación</td>
+                      <td class="py-2 px-2.5 border-r border-slate-200">Presentar el proyecto ordenado, limpio y con una breve explicación de cómo aplicó los elementos teatrales en su propuesta.</td>
+                      <td class="py-2 px-2.5 text-center font-extrabold text-[#15368A]">5 pts.</td>
+                    </tr>
+                    <tr class="bg-[#FACC15]/25 font-extrabold text-[#15368A]">
+                      <td colspan="3" class="py-2 px-2.5 border-r border-slate-200 text-right uppercase">Total Portafolio de Recuperación:</td>
+                      <td class="py-2 px-2.5 text-center">25 pts.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <div class="font-extrabold text-[#15368A] uppercase">Criterios de Evaluación (25 pts):</div>
+              <p class="text-slate-600">• Diseño de ambiente escénico (5 pts) • Propuesta de montaje ilustrada (5 pts) • Construcción de personaje original (5 pts) • Creación de escena teatral corta (5 pts) • Presentación limpia, ordenada y justificación (5 pts).</p>
+            </div>
+          </div>
+
+          <!-- Recuperación Proyecto 3 Teatro -->
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#FACC15] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded">
+                  Proyecto 3 • Ensayos (25 pts)
+                </span>
+                <span class="bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  Entrega en Video (En Casa)
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#15368A]">
+                Video Explicativo del Personaje, Parlamentos Memorizados y Trazos Escénicos
+              </h3>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>1. Explicación del personaje y sus diálogos (en video):</strong> El estudiante graba un video explicando claramente quién es su personaje asignado, cuál es su papel en la historia y el significado e intención emocional de sus diálogos.</li>
+                <li><strong>2. Memorización y dicción:</strong> Recita de memoria todos los parlamentos de su personaje sin leer el libreto, con dicción clara, proyección vocal y gestualidad coherente.</li>
+                <li><strong>3. Trazo escénico completo:</strong> Demuestra en el video sus entradas, desplazamientos en las zonas del escenario y salidas sin dar la espalda a la cámara/público.</li>
+              </ul>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <div class="font-extrabold text-[#15368A] uppercase">Criterios de Evaluación (25 pts):</div>
+              <p class="text-slate-600">• Explicación clara de su personaje y sentido de sus diálogos en el video (7 pts) • Memorización íntegra de parlamentos sin leer libreto (8 pts) • Dicción, volumen y matiz emocional (5 pts) • Precisión en entradas, cruces escénicos y salidas (5 pts).</p>
+            </div>
+          </div>
+
+          <!-- Recuperación Proyecto 4 Teatro -->
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded">
+                  Proyecto 4 • Presentación Final (25 pts)
+                </span>
+                <span class="bg-blue-100 text-[#15368A] border border-blue-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  Fase Escrita + Escénica en Clase
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#15368A]">
+                Creación Escrita y Representación Escénica de Monólogo Original
+              </h3>
+              <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+                  <div class="font-extrabold text-[#15368A] text-xs uppercase mb-1">1. Fase Escrita (Creación en Casa):</div>
+                  <ul class="list-disc pl-4 space-y-1 text-xs">
+                    <li>Crear y escribir un <strong>monólogo original</strong> (duración de 1 a 2 minutos, redactado a mano o impreso y archivado dentro de su portafolio).</li>
+                    <li>El texto debe estar escrito en <strong>primera persona</strong> desde el punto de vista de su personaje asignado, relatando qué ocurrió en la leyenda, cómo se sintió y cuál fue su papel en la historia.</li>
+                    <li>Debe incluir al menos <strong>3 acotaciones entre paréntesis</strong> indicando gestos, emociones o desplazamientos.</li>
+                  </ul>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+                  <div class="font-extrabold text-[#15368A] text-xs uppercase mb-1">2. Fase Escénica (Representación en Clase):</div>
+                  <ul class="list-disc pl-4 space-y-1 text-xs">
+                    <li>Representar el <strong>monólogo de memoria en clase</strong> frente a la docente sin leer el papel.</li>
+                    <li>Aplicar <strong>caracterización física y vocal</strong> del personaje (postura, forma de caminar, timbre de voz y gestualidad facial coherente con las emociones del relato).</li>
+                    <li>Realizar <strong>desplazamientos escénicos ordenados</strong> sin dar la espalda al público, incorporar un elemento básico de vestuario o utilería y finalizar con saludo escénico (venia).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <div class="font-extrabold text-[#15368A] uppercase">Criterios de Evaluación (25 pts):</div>
+              <p class="text-slate-600">• Fase Escrita: monólogo original en primera persona archivado y con ≥3 acotaciones (8 pts) • Memoria y proyección vocal sin leer el papel (6 pts) • Caracterización física, gestual y vocal del personaje (6 pts) • Desplazamientos sin dar la espalda, vestuario/utilería y saludo final (5 pts).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ==================== VISTA 4: VISTA IMPRIMIBLE COMPLETA ==================== -->
+    <section id="view-imprimir" class="space-y-6 hidden">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold italic uppercase text-[#15368A]">
+            EXPEDIENTE COMPLETO DE PLANIFICACIÓN — TEATRO QUINTO PRIMARIA
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Contiene las 14 clases de Teatro, el desglose de evaluación de 100 puntos y el Plan de Recuperación listo para imprimir o guardar PDF.
+          </p>
+        </div>
+        <button onclick="window.print()" class="bg-[#15368A] hover:bg-[#0F2766] text-white font-bold italic text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow transition flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#FACC15]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir / Guardar PDF
+        </button>
+      </div>
+
+      <div id="print-all-container" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p class="font-semibold text-[#15368A]">Colegio Montano Cortijo — Área de Expresión Artística</p>
+      <p>Planificaciones Diarias • Quinto Primaria • Ciclo Escolar 2027</p>
+    </div>
+  </footer>
+
+  <!-- LÓGICA DE DATOS E INTERACTIVIDAD -->
+  <script>
+    // Competencias e Indicadores oficiales de Quinto Primaria - Expresión Artística
+    const COMP_QUINTO_1 = "Utiliza los lenguajes artísticos en planteamientos creativos para la resolución de problemas.";
+    const COMP_QUINTO_2 = "Utiliza técnicas de las diferentes artes y los saberes tradicionales de su comunidad en la elaboración de proyectos específicos.";
+    const IND_QUINTO_1 = "Relaciona la percepción visual y auditiva de signos y efectos escénicos con elementos de la cotidianeidad.";
+    const IND_QUINTO_2 = "Asocia el movimiento, el ritmo y el espacio en el montaje de coreografías.";
+
+    const planesTeatro = [
+      {
+        area: "Teatro",
+        clase: 1,
+        fase: "Desarrollo",
+        tema: "Identificación de los signos y efectos escénicos (sonido, luces/atmósfera, movimiento, espacio y tiempo)",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Identificación de los signos y efectos escénicos: sonido, luces (como signo visual de atmósfera/día-noche), movimiento, espacio y tiempo.",
+        habilidadesBlandas: [
+          "Observación analítica multisensorial",
+          "Comprensión de códigos teatrales",
+          "Expresión clara de ideas"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 5: Buscar Primero Entender, Luego Ser Entendido",
+          explicacion: "Aplica porque los estudiantes analizan cómo cada signo escénico comunica información al espectador antes de emitir juicios."
+        },
+        materiales: [
+          "Hoja de trabajo impresa: \"Los 5 signos y efectos escénicos\"",
+          "Bocina con efectos sonoros (trueno, reloj, pasos, viento)",
+          "Cartulinas o telas de contraste (amarillo brillante para día / azul oscuro para noche)",
+          "Imágenes de escenas teatrales, crayones y lápiz"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 15,
+            actividades: [
+              "<strong>Enganche (6 min) — \"Escena a ciegas y cambio de atmósfera\":</strong> Con los ojos cerrados escuchan 3 efectos sonoros (lluvia, campana, pasos apresurados) e imaginan el lugar y la hora; luego abren los ojos y observan cómo el docente levanta una tela amarilla (mediodía soleado) o azul oscura (medianoche) transformando la atmósfera visual de un actor congelado en el centro.",
+              "<strong>Explicación teórica (9 min):</strong> Los <em>5 signos y efectos escénicos</em> fundamentales: sonido (ambiente y emociones), luces (cómo en el teatro la iluminación o los colores de ambiente indican día, noche, alegría o misterio), movimiento (acción física), espacio (escenario y niveles) y tiempo (ritmo rápido/lento y época)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 20,
+            actividades: [
+              "<strong>Evidencia escrita (15 min) — Hoja de trabajo \"Los 5 signos y efectos escénicos\":</strong> Completan un mapa conceptual ilustrado relacionando cada signo (sonido, luz/atmósfera visual, movimiento, espacio, tiempo) con un ejemplo concreto de una obra teatral.",
+              "<strong>Ejercicio de tiempo escénico (5 min):</strong> Realizan una acción cotidiana (abrir una carta) en cámara lenta (10 seg) y a ritmo acelerado (3 seg)."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 10,
+            actividades: [
+              "<strong>\"Diseñadores de atmósfera\":</strong> En equipos de 4, reciben una situación (ej. una noche de tormenta en un castillo o una mañana en el mercado) y proponen qué sonido, color de atmósfera visual, movimiento, espacio y ritmo usarían."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Exposición rápida de cada equipo y archivo de la hoja de trabajo en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 2 — Portafolio (5 pts de 25 pts)",
+            detalle: "Hoja de trabajo 'Los 5 signos y efectos escénicos' completa, ilustrada y archivada en el portafolio."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 2,
+        fase: "Desarrollo",
+        tema: "Asociación de los efectos escénicos con eventos de la vida cotidiana",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Asociación de los efectos escénicos con eventos de la vida cotidiana.",
+        habilidadesBlandas: [
+          "Observación del entorno cotidiano",
+          "Creatividad sonora y visual",
+          "Colaboración en equipo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 1: Ser Proactivo",
+          explicacion: "Aplica al transformar sonidos, colores y movimientos de su vida diaria en recursos teatrales creativos."
+        },
+        materiales: [
+          "Objetos cotidianos para foley/efectos (hojas de papel, llaves, botella con agua, regla, caja)",
+          "Tarjetas de eventos cotidianos"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"El teatro de todos los días\":</strong> Comparan eventos cotidianos con efectos teatrales (el timbre del recreo = cambio de escena; el cielo nublado = ambiente dramático; el tráfico = sonido ambiental).",
+              "<strong>Explicación teórica (6 min):</strong> Cómo el teatro toma elementos reales de la <em>cotidianeidad</em> (sonidos domésticos, colores del ambiente, gestos diarios) y los recrea en escena (técnica de foley y ambientación)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Laboratorio de sonidos cotidianos\":</strong> Cada estudiante experimenta con su voz y objetos del aula para producir 3 efectos sonoros cotidianos realistas (lluvia, puerta rechinando, pasos corriendo)."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>\"Postales cotidianas sonorizadas\":</strong> En equipos de 5, representan un evento de la vida diaria (una mañana antes de ir al colegio, un partido de fútbol en el barrio, una fiesta de cumpleaños) donde 3 actúan con movimientos expresivos y 2 generan los efectos sonoros y ambientales en vivo."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Presentación de las postales cotidianas (evaluada con rúbrica de Aplicación Práctica 1) y reconocimiento de la creatividad en los efectos."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica 1 (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: asocia y recrea efectos escénicos cotidianos integrando sonido en vivo y acción física."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 3,
+        fase: "Desarrollo",
+        tema: "Conceptualización de la creación escénica (autor/a, dramaturgo/a, actor/actriz y público)",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Conceptualización de la creación escénica: autor, autora, dramaturgo, dramaturga, actor, actriz y público.",
+        habilidadesBlandas: [
+          "Comprensión de roles creativos e igualdad de género en las artes",
+          "Escritura creativa breve",
+          "Respeto como espectador activo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 6: Sinergizar",
+          explicacion: "Aplica al entender que el hecho teatral ocurre únicamente cuando se unen el texto del dramaturgo, la interpretación del actor/actriz y la mirada atenta del público."
+        },
+        materiales: [
+          "Hoja de trabajo impresa: \"El circuito de la creación escénica\"",
+          "Tarjetas de roles",
+          "Lápiz y crayones"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (5 min) — \"¿Sin quién no hay teatro?\":</strong> Debate rápido sobre qué pasaría si hubiera actores pero no público, o público pero nadie que escribiera ni actuara la historia.",
+              "<strong>Explicación teórica (7 min):</strong> Definición y función de cada figura de la <em>creación escénica</em>: autor/autora y dramaturgo/dramaturga (quien escribe el guion teatral con diálogos y acotaciones), actor/actriz (quien encarna al personaje en escena) y público (quien recibe, imagina y valora la obra)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 18,
+            actividades: [
+              "<strong>Evidencia escrita (14 min) — Hoja de trabajo \"El circuito de la creación escénica\":</strong> Completan el esquema de funciones y redactan como dramaturgos un mini-diálogo de 4 líneas entre dos personajes incluyendo una acotación entre paréntesis.",
+              "<strong>Lectura interpretativa (4 min):</strong> Ensayan cómo diría un actor/actriz esas líneas."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Del papel al escenario\":</strong> En tríos (1 dramaturgo/a dirige la intención y 2 actores/actrices interpretan), montan uno de los mini-diálogos escritos frente a sus compañeros que ejercen como público activo."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Muestra de 4 tríos (evaluada con rúbrica de Aplicación Práctica 2) y archivo de la hoja en el portafolio como refuerzo."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica 2 (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: demuestra los roles de dramaturgo/a, actor/actriz y público en la creación escénica."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 4,
+        fase: "Desarrollo",
+        tema: "Identificación de los signos del teatro y su función en una representación",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Identificación de los signos del teatro y su función en una representación.",
+        habilidadesBlandas: [
+          "Decodificación visual y simbólica",
+          "Atención al detalle escénico",
+          "Trabajo organizado en equipo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 2: Comenzar con un Fin en Mente",
+          explicacion: "Aplica al seleccionar vestuario, maquillaje, utilería y gestos con una intención clara para comunicar quién es el personaje."
+        },
+        materiales: [
+          "12 tarjetas grandes de Juego de Memoria (6 pares: Vestuario, Maquillaje, Utilería, Escenografía, Gesto/Mímica, Efecto Sonoro)",
+          "Hoja de trabajo impresa: \"Detective de los signos teatrales\"",
+          "Lápiz y crayones"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 13,
+            actividades: [
+              "<strong>Enganche (6 min) — \"Memoria gigante de los signos del teatro\":</strong> Se colocan 12 tarjetas boca abajo en el pizarrón o centro del salón; por turnos, representantes de filas voltean dos tarjetas buscando emparejar cada signo teatral con su función en escena.",
+              "<strong>Explicación teórica (7 min):</strong> Clasificación y función de los <em>signos del teatro</em>: signos del actor (palabra, tono, mímica, gesto, movimiento) y signos visuales/auditivos externos (vestuario, maquillaje/peinado, utilería, escenografía, música y efectos sonoros)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 18,
+            actividades: [
+              "<strong>Evidencia escrita (14 min) — Hoja de trabajo \"Detective de los signos teatrales\":</strong> Observan la ilustración detallada de una escena teatral completa y realizan tres tareas: 1) Encierran con colores distintos 5 signos teatrales presentes en la escena, 2) Completan una tabla explicando qué información le da cada signo al público (época, lugar, emoción o profesión) y 3) Proponen un efecto sonoro para esa escena.",
+              "<strong>Exploración gestual (4 min):</strong> Ensayan en su lugar un gesto y postura que comunique un oficio sin usar palabras."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 14,
+            actividades: [
+              "<strong>\"Escena de signos invisibles\":</strong> En equipos de 4, crean una escena de 45 segundos usando únicamente signos corporales, gestuales, vocales y sonidos hechos con su cuerpo/boca para que el público adivine el lugar y los personajes."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Presentación de las escenas, deducción de los signos empleados y archivo de la hoja 'Detective de los signos teatrales' en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 2 — Portafolio (5 pts de 25 pts)",
+            detalle: "Hoja de trabajo 'Detective de los signos teatrales' completa y archivada en el portafolio."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 5,
+        fase: "Desarrollo",
+        tema: "Interpretación de personajes mediante la expresión corporal, gestos y voz",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Interpretación de personajes mediante la expresión corporal, gestos y voz.",
+        habilidadesBlandas: [
+          "Empatía y versatilidad expresiva",
+          "Proyección vocal y articulación",
+          "Confianza al actuar frente a otros"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 1: Ser Proactivo",
+          explicacion: "Aplica al explorar con valentía y creatividad distintos matices de voz, postura y gesto para dar vida a personajes diversos."
+        },
+        materiales: [
+          "Tarjetas de arquetipos de personajes (el investigador curioso, el anciano cuentacuentos, el viajero apresurado, el guardián solemne, el inventor distraído)",
+          "Mampara o pizarra móvil"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (5 min) — \"La cabina de doblaje\":</strong> Dos alumnos pasan al frente de espaldas o detrás de una mampara improvisada; la docente muestra una tarjeta de personaje al público y los voluntarios dicen una misma frase (<em>\"¡No puede ser, llegamos tarde!\"</em>) probando 3 voces distintas (voz de gigante gruñón, voz de ratón acelerado y voz de rey solemne) mientras el grupo imita con el rostro y el cuerpo la expresión que corresponde a cada voz.",
+              "<strong>Explicación teórica (7 min):</strong> Los 3 pilares de la <em>interpretación de personajes</em>: centro de gravedad y postura corporal, expresión facial (mirada y gesto) y caracterización vocal (timbre grave/agudo, ritmo rápido/pausado, volumen proyectado)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Pasarela de personajes\":</strong> Cada alumno saca una tarjeta de personaje y cruza el área escénica caminando como el personaje, deteniéndose al centro para decir una frase de presentación con gesto y voz coherentes."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>\"Encuentro en la sala de espera\":</strong> En equipos de 4, cada integrante mantiene su personaje asignado mientras interactúan en una sala de espera imaginaria ante un anuncio inesperado."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Presentación de 2 o 3 equipos (evaluada con rúbrica de Aplicación Práctica 3) y comentarios constructivos sobre la coherencia entre cuerpo, gesto y voz."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica 3 (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: interpreta personajes integrando postura corporal, gestos faciales y caracterización vocal."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 6,
+        fase: "Desarrollo",
+        tema: "Trabajo individual y en equipo sobre el escenario para el montaje de una obra teatral",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Trabajo individual y en equipo sobre el escenario para el montaje de una obra teatral.",
+        habilidadesBlandas: [
+          "Conciencia escénica y orientación espacial",
+          "Escucha activa y respeto de turnos",
+          "Cooperación escénica"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 4: Pensar Ganar-Ganar",
+          explicacion: "Aplica al compartir el escenario sin tapar a los compañeros y dando foco a quien tiene la palabra."
+        },
+        materiales: [
+          "Cinta adhesiva para delimitar las 9 zonas del escenario",
+          "Tarjetas de situaciones breves"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (5 min) — \"El barco equilibrado\":</strong> Todos caminan por el espacio escénico; cuando la docente dice <em>\"¡Congelados!\"</em>, deben quedar distribuidos cubriendo todo el escenario sin amontonarse en un solo lado.",
+              "<strong>Explicación teórica (7 min):</strong> Reglas de oro del <em>trabajo sobre el escenario</em>: no dar la espalda al público, posición abierta (tres cuartos), no tapar al compañero y dar foco (mirar y reaccionar hacia quien habla)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 13,
+            actividades: [
+              "<strong>\"Dominio de las zonas escénicas\":</strong> Practican desplazarse entre centro, derecha, izquierda, primer plano y fondo manteniendo siempre el rostro y cuerpo abiertos hacia el público."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 20,
+            actividades: [
+              "<strong>\"Escena bien trazada\":</strong> En equipos de 4, montan una escena breve de 1 minuto aplicando 3 desplazamientos limpios, niveles distintos (sentado, de pie, agachado) y escucha activa entre personajes."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Muestra de las escenas (evaluada con rúbrica de Aplicación Práctica 4) y verificación grupal del cumplimiento de las reglas escénicas."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica 4 (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: aplica reglas de escenario (apertura al público, niveles y escucha activa) trabajando en equipo."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 7,
+        fase: "Desarrollo",
+        tema: "Organización y montaje de escenas teatrales integrando personajes, espacio y elementos escénicos",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Organización y montaje de escenas teatrales integrando personajes, espacio y elementos escénicos.",
+        habilidadesBlandas: [
+          "Organización escénica secuencial",
+          "Resolución creativa de problemas",
+          "Cooperación y distribución de responsabilidades"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 3: Poner Primero lo Primero",
+          explicacion: "Aplica al organizar ordenadamente el espacio, los personajes y los recursos antes de ejecutar una escena frente al grupo."
+        },
+        materiales: [
+          "Tarjetas de \"Reto de montaje escénico\" (cada tarjeta incluye: 1 lugar, 1 conflicto breve, 3 personajes y 2 elementos escénicos obligatorios)",
+          "Objetos básicos del aula (sillas, mochilas, cuadernos, pañuelos)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (5 min) — \"Construyendo la escena en 30 segundos\":</strong> La docente nombra un lugar (una estación de tren) y 4 voluntarios entran uno por uno colocando una silla o elemento y adoptando la postura de un personaje distinto hasta completar una fotografía escénica coherente.",
+              "<strong>Explicación teórica (7 min):</strong> Cómo <em>organizar y montar una escena teatral</em> en equipo: 1) Definir la escenografía básica con pocos elementos, 2) Asignar roles y niveles espaciales, 3) Marcar el inicio, el problema central y la solución, y 4) Integrar sonidos o utilería en el momento justo."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 13,
+            actividades: [
+              "<strong>\"Boceto rápido de mi personaje y acción\":</strong> Cada estudiante elige o recibe su rol dentro de su equipo y define individualmente: a) cómo entra a escena, b) qué objeto escénico utiliza y c) cuál es su reacción corporal ante el conflicto de la escena."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 20,
+            actividades: [
+              "<strong>\"Reto de montaje por estaciones\":</strong> En equipos de 5, reciben una tarjeta de Reto de montaje escénico (ej. <em>El rescate del mapa perdido en la selva</em> o <em>El misterio del reloj detenido en la plaza</em>) y tienen 20 minutos para organizar la escenografía con sillas/objetos, ensayar los desplazamientos y montar una escena completa de 1 minuto con diálogos improvisados claros y efectos sonoros en vivo."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Presentación de las escenas montadas ante el grado (evaluada con rúbrica de Aplicación Práctica 5) y valoración de cómo integraron personajes, uso del espacio y elementos escénicos."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica 5 (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: organiza y monta una escena teatral integrando personajes, uso del espacio y elementos escénicos."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 8,
+        fase: "Ensayo",
+        tema: "Selección de la obra o historia y distribución de personajes",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Selección de la obra o historia que se representará y distribución de personajes.",
+        habilidadesBlandas: [
+          "Toma de acuerdos justa y respetuosa",
+          "Compromiso con el rol asignado",
+          "Sentido de pertenencia grupal"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 2: Comenzar con un Fin en Mente",
+          explicacion: "Aplica al visualizar la obra teatral completa y asumir con responsabilidad su personaje o función escénica."
+        },
+        materiales: [
+          "Sinopsis de 2 obras cortas adecuadas para Quinto Primaria",
+          "Libreto oficial de la obra seleccionada (1 copia por alumno)",
+          "Hoja de trabajo impresa: \"Acta de reparto y ficha de mi personaje\""
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Presentación de propuestas (7 min):</strong> La docente presenta la historia seleccionada (o somete a elección guiada 2 opciones), explicando su mensaje, ambientación y galería de personajes.",
+              "<strong>Explicación (5 min):</strong> Importancia de todos los roles (protagonistas, personajes secundarios, narradores y apoyo técnico/escénico)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 18,
+            actividades: [
+              "<strong>Evidencia escrita (14 min) — Hoja de trabajo \"Acta de reparto y ficha de mi personaje\":</strong> Registran el título de la obra, autor/adaptación, el personaje asignado y dibujan cómo imaginan su apariencia y vestuario.",
+              "<strong>Identificación en el libreto (4 min):</strong> Escriben su nombre en la portada del libreto y ubican sus escenas."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Integración de elenco por escenas\":</strong> Se agrupan según las escenas en las que participan, se presentan como sus personajes y acuerdan normas de respeto para los ensayos."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Confirmación oficial del reparto completo y archivo de la ficha de personaje en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 2 — Portafolio (5 pts de 25 pts)",
+            detalle: "Hoja de trabajo 'Acta de reparto y ficha de mi personaje' completa y archivada en el portafolio."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 9,
+        fase: "Ensayo",
+        tema: "Ensayo 1: Lectura y comprensión del guion (escenas, personajes y acciones)",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Lectura y comprensión del guion: identificación de escenas, personajes y acciones.",
+        habilidadesBlandas: [
+          "Comprensión lectora dramática",
+          "Escucha atenta de turnos",
+          "Expresividad vocal en lectura"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 5: Buscar Primero Entender, Luego Ser Entendido",
+          explicacion: "Aplica al comprender a fondo la trama, las motivaciones de cada personaje y las acotaciones antes de levantar la obra en pie."
+        },
+        materiales: [
+          "Libreto personal de la obra",
+          "Marcadores fluorescentes",
+          "Hoja de trabajo impresa: \"Mapa dramático del guion (Escenas y Acciones)\"",
+          "Lápiz"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Calentamiento de dicción (4 min):</strong> Trabalenguas rítmicos y apertura vocal.",
+              "<strong>Explicación (6 min):</strong> Anatomía del guion teatral: cómo distinguir encabezado de escena, nombre del personaje, parlamento/diálogo y acotación (que se lee en silencio y se actúa, nunca se dice en voz alta)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 18,
+            actividades: [
+              "<strong>Evidencia escrita (14 min) — Libreto subrayado + Hoja \"Mapa dramático del guion\":</strong> Subrayan todos sus diálogos en el libreto, rodean sus acotaciones y completan el cuadro de Inicio, Desarrollo/Clímax y Desenlace de la obra.",
+              "<strong>Práctica silenciosa (4 min):</strong> Leen sus intervenciones identificando la emoción de cada frase."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 17,
+            actividades: [
+              "<strong>\"Ensayo 1 — Lectura dramatizada de mesa\":</strong> Sentados en semicírculo, realizan la lectura completa del guion aplicando intención vocal, pausas y respeto estricto de turnos."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Verificación de comprensión de la historia, archivo del mapa dramático + libreto subrayado (y revisión del folder emplasticado) y entrega de rúbrica de Ensayo 1 (4 pts) para el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 2 — Portafolio (5 pts + 5 pts Folder completo)",
+            detalle: "Libreto subrayado + 'Mapa dramático del guion' + revisión del folder decorado, emplasticado e identificado."
+          },
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 1 (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: comprende el guion y ejecuta lectura dramatizada con dicción y turnos claros."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 10,
+        fase: "Ensayo",
+        tema: "Ensayo 2: Ensayo de diálogos, expresión vocal, gestos y movimientos de los personajes",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Ensayo de diálogos, expresión vocal, gestos y movimientos de los personajes.",
+        habilidadesBlandas: [
+          "Memoria verbal y gestual",
+          "Proyección de voz clara",
+          "Interacción activa con compañeros de escena"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 1: Ser Proactivo",
+          explicacion: "Aplica al asumir la memorización progresiva de sus parlamentos y proponer gestos físicos coherentes."
+        },
+        materiales: [
+          "Libreto personal",
+          "Espacio escénico despejado"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Calentamiento vocal y gestual (5 min):</strong> Proyección de vocales hacia el fondo del salón y gimnasia facial.",
+              "<strong>Explicación (5 min):</strong> Conexión entre <em>palabra, gesto y movimiento</em> (hablar con todo el cuerpo, escuchar mientras el otro habla y reaccionar con el rostro)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 12,
+            actividades: [
+              "<strong>\"Entrenamiento de diálogos clave\":</strong> Cada estudiante repasa en voz moderada sus parlamentos principales asociando un gesto o movimiento corporal a cada intervención."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 23,
+            actividades: [
+              "<strong>\"Ensayo 2 — Levantamiento de diálogos en pie\":</strong> Ensayan por escenas de pie, integrando diálogos expresivos, proyección vocal clara, gestos faciales y postura física de cada personaje."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Retroalimentación sobre volumen de voz y expresividad; archivo de rúbrica de Ensayo 2 (4 pts) en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 2 (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: proyecta la voz con intención y acompaña sus diálogos con gestos y postura de personaje."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 11,
+        fase: "Ensayo",
+        tema: "Ensayo 3: Organización de las escenas y desplazamientos en el espacio escénico",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Organización de las escenas y desplazamientos en el espacio escénico.",
+        habilidadesBlandas: [
+          "Orientación espacial escénica",
+          "Orden en transiciones de escena",
+          "Cooperación y puntualidad de entrada"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 3: Poner Primero lo Primero",
+          explicacion: "Aplica al fijar con disciplina los trazos escénicos (entradas, desplazamientos y salidas) para dar fluidez a toda la obra."
+        },
+        materiales: [
+          "Libreto con anotaciones de movimiento",
+          "Cinta adhesiva para marcar zonas escénicas",
+          "Mobiliario básico (sillas/mesas)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Activación espacial (5 min):</strong> Repaso rápido de aperturas hacia el público y triangulación entre personajes.",
+              "<strong>Explicación (5 min):</strong> Diseño del <em>trazo escénico</em> por escena (por dónde entra cada personaje, dónde ocurre el diálogo central y cómo se despeja el escenario entre escenas)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 10,
+            actividades: [
+              "<strong>\"Anotación de mis movimientos\":</strong> Cada alumno anota con lápiz en su libreto sus entradas, cruces escénicos y salidas, y los camina individualmente."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 25,
+            actividades: [
+              "<strong>\"Ensayo 3 — Trazo escénico completo\":</strong> Ensayan todas las escenas marcando entradas, desplazamientos ordenados sin dar la espalda al público y transiciones rápidas entre escenas."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Repaso de puntos de entrada en bastidores y archivo de rúbrica de Ensayo 3 (4 pts) en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 3 (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: ejecuta desplazamientos escénicos ordenados sin dar la espalda al público y respeta transiciones."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 12,
+        fase: "Ensayo",
+        tema: "Ensayo 4: Preparación de vestuario, escenografía y elementos necesarios",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Preparación de vestuario, escenografía y elementos necesarios para la representación.",
+        habilidadesBlandas: [
+          "Organización y cuidado de recursos materiales",
+          "Responsabilidad compartida",
+          "Adaptabilidad escénica"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 4: Pensar Ganar-Ganar",
+          explicacion: "Aplica al cuidar y compartir la utilería y escenografía grupal para que cada escena cuente con sus elementos listos."
+        },
+        materiales: [
+          "Elementos de escenografía y utilería de mano",
+          "Accesorios de vestuario",
+          "Bocina con pistas y efectos sonoros de la obra"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Inventario escénico (5 min):</strong> Revisión de la mesa de utilería y ubicación de elementos escenográficos.",
+              "<strong>Explicación (5 min):</strong> Uso natural de la <em>utilería y vestuario</em> en escena (sostener objetos sin tapar el rostro, dejar cada elemento en su lugar al salir)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 10,
+            actividades: [
+              "<strong>\"Prueba de vestuario base y utilería\":</strong> Cada estudiante verifica su accesorio/utilería asignada y practica su manipulación dentro de su acción dramática."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 25,
+            actividades: [
+              "<strong>\"Ensayo 4 — Integración de recursos escénicos y sonoros\":</strong> Ensayan la obra completa incorporando utilería, escenografía básica, accesorios de vestuario y entradas de música/efectos sonoros."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Verificación de lista de materiales pendientes para el ensayo general y archivo de rúbrica de Ensayo 4 (4 pts) en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 4 (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: integra con naturalidad utilería, vestuario base y escenografía en el montaje."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 13,
+        fase: "Ensayo",
+        tema: "Ensayo 5: Ensayo general (coordinación del trabajo en equipo y detalles escénicos)",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Ensayo general: coordinación del trabajo en equipo y corrección de detalles escénicos.",
+        habilidadesBlandas: [
+          "Autocontrol y silencio en bastidores",
+          "Resolución colaborativa de imprevistos",
+          "Concentración sostenida"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 6: Sinergizar",
+          explicacion: "Aplica porque actores, narradores y encargados de sonido/utilería trabajan como un solo equipo sincronizado durante toda la función."
+        },
+        materiales: [
+          "Escenografía, utilería y accesorios completos",
+          "Bocina con pistas y efectos definitivos"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Calentamiento y enfoque (5 min):</strong> Respiración profunda, articulación vocal y concentración grupal en círculo.",
+              "<strong>Explicación (5 min):</strong> Protocolo del <em>ensayo general</em>: ejecutar la obra sin detenerse, proyectar la voz sin libreto en mano y mantener silencio absoluto detrás de escena."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 10,
+            actividades: [
+              "<strong>\"Alistamiento en posición inicial\":</strong> Cada alumno prepara su utilería y se ubica en su punto de entrada verificando su postura inicial."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 25,
+            actividades: [
+              "<strong>\"Ensayo 5 — Pasada General Ininterrumpida\":</strong> Representación completa de principio a fin con todos los recursos escénicos, sonoros y cierre con venia grupal."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Corrección puntual de ritmo escénico, dicción y transiciones; archivo de rúbrica de Ensayo 5 (4 pts) en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 5 / Ensayo General (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: ejecuta el ensayo general completo sin interrupciones coordinando equipo y recursos."
+          }
+        ]
+      },
+      {
+        area: "Teatro",
+        clase: 14,
+        fase: "Ensayo",
+        tema: "Ensayo 6: Preparación final de la obra teatral (repaso de escenas, personajes y recursos)",
+        competencia: COMP_QUINTO_1,
+        indicador: IND_QUINTO_1,
+        contenido: "Preparación final de la obra teatral: repaso de escenas, personajes y recursos escénicos.",
+        habilidadesBlandas: [
+          "Confianza escénica y seguridad personal",
+          "Compañerismo y aliento mutuo",
+          "Responsabilidad final"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 7: Afilar la Sierra",
+          explicacion: "Aplica al pulir con entusiasmo los últimos detalles expresivos y cuidar su voz para disfrutar plenamente la presentación final."
+        },
+        materiales: [
+          "Pistas y efectos definitivos",
+          "Utilería revisada",
+          "Recordatorio impreso de vestuario para la Presentación Final"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Calentamiento vocal y corporal (5 min):</strong> Resonadores vocales, relajación facial y activación corporal.",
+              "<strong>Explicación (5 min):</strong> Repaso de momentos clave (inicio ágil, clímax dramático con proyección vocal y saludo final organizado)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 10,
+            actividades: [
+              "<strong>\"Repaso de mi momento estelar\":</strong> Cada estudiante repasa mental y gestualmente su escena o parlamento más importante."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 25,
+            actividades: [
+              "<strong>\"Ensayo 6 — Ensayo de Pre-Estreno\":</strong> Pasada final pulida con énfasis en dicción clara, caracterización firme, ritmo dinámico y saludo final (venia)."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Entrega de rúbrica de Ensayo 6 (completa los 25 pts de Ensayos), verificación final del folder emplasticado con todas las hojas/rúbricas y recordatorio de fecha de Presentación Final."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 6 (5 pts de 25 pts)",
+            detalle: "Rúbrica final de ensayos: proyección vocal, caracterización, coordinación grupal y cierre escénico."
+          },
+          {
+            proyecto: "Proyecto 4 — Presentación Final (25 pts — Fecha posterior)",
+            detalle: "Representación teatral completa de la obra frente al público (evaluada fuera de las 14 clases)."
+          }
+        ]
+      }
+    ];
+
+    // Estado de navegación
+
+    const state = {
+      danzaSelected: 1,
+      danzaShowAll: false,
+      teatroSelected: 1,
+      teatroShowAll: false
+    };
+
+    // Genera el HTML de una tarjeta de Planificación Diaria completa
+    function renderLessonCard(plan, totalClases, showNavControls = true) {
+      const isEnsayo = plan.fase === "Ensayo";
+      const phaseBadgeClass = isEnsayo
+        ? "bg-[#FACC15] text-[#15368A]"
+        : "bg-blue-100 text-[#15368A] border border-blue-200";
+
+      const areaKey = plan.area.toLowerCase();
+
+      const momentosHtml = plan.momentos.map((m, idx) => {
+        const listItems = m.actividades.map(act => `<li class="leading-relaxed">${act}</li>`).join('');
+        return `
+          <tr class="${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} hover:bg-blue-50/30 transition">
+            <td class="py-3.5 px-4 border-r border-slate-200 align-top w-56 sm:w-64">
+              <div class="font-extrabold text-[#15368A] text-xs sm:text-sm">${m.nombre}</div>
+              <button type="button" onclick="resetTimer(${m.tiempo})" class="no-print mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#3B66B3] hover:bg-[#15368A] hover:text-[#FACC15] transition cursor-pointer" title="Cargar ${m.tiempo} min en el reloj superior">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                ${m.tiempo} min
+              </button>
+              <span class="hidden print:inline-block mt-1 text-xs font-bold text-slate-600">${m.tiempo} min</span>
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs sm:text-sm text-slate-700">
+              <ul class="list-disc pl-4 space-y-1.5">
+                ${listItems}
+              </ul>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const materialesHtml = plan.materiales.map(mat => `
+        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#15368A] mt-2 flex-shrink-0"></span>
+          <span>${mat}</span>
+        </li>
+      `).join('');
+
+      const evalHtml = plan.evaluacion.map(ev => `
+        <div class="bg-white border border-slate-200 border-l-4 border-l-[#FACC15] rounded-lg p-3">
+          <div class="text-xs font-extrabold italic uppercase text-[#15368A] mb-1">${ev.proyecto}</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${ev.detalle}</p>
+        </div>
+      `).join('');
+
+      const habilidadesHtml = (plan.habilidadesBlandas || []).map(hab => `
+        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#3B66B3] mt-2 flex-shrink-0"></span>
+          <span>${hab}</span>
+        </li>
+      `).join('');
+
+      const coveyHtml = plan.habitoCovey ? `
+        <div class="bg-white border border-slate-200 border-l-4 border-l-[#15368A] rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-[#15368A] text-[#FACC15] text-[11px] font-extrabold italic uppercase px-2.5 py-0.5 rounded mb-1.5">
+              <span>${plan.habitoCovey.titulo}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-[#15368A]">¿Por qué aplica?</strong> ${plan.habitoCovey.explicacion}
+            </p>
+          </div>
+        </div>
+      ` : '';
+
+      const navFooterHtml = showNavControls ? `
+        <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-3 no-print">
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${plan.clase - 1})"
+            ${plan.clase === 1 ? 'disabled' : ''}
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold italic flex items-center gap-1.5 transition ${plan.clase === 1 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-[#3B66B3] hover:bg-[#15368A] text-white cursor-pointer shadow-2xs'}"
+          >
+            ← Clase Anterior
+          </button>
+          <span class="text-xs font-extrabold italic uppercase text-slate-500">
+            ${plan.area} • Clase ${plan.clase} de ${totalClases}
+          </span>
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${plan.clase + 1})"
+            ${plan.clase === totalClases ? 'disabled' : ''}
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold italic flex items-center gap-1.5 transition ${plan.clase === totalClases ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-[#15368A] hover:bg-[#0F2766] text-[#FACC15] cursor-pointer shadow-2xs'}"
+          >
+            Siguiente Clase →
+          </button>
+        </div>
+      ` : '';
+
+      return `
+        <article class="montano-card p-5 sm:p-7">
+          <!-- Cabecera de la Clase -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="bg-[#15368A] text-white text-xs font-extrabold italic uppercase px-3 py-1 rounded-md">
+                  ${plan.area.toUpperCase()} • CLASE ${plan.clase}
+                </span>
+                <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-md ${phaseBadgeClass}">
+                  ${plan.fase}
+                </span>
+                <span class="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
+                  Duración: 55 minutos
+                </span>
+              </div>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-[#15368A] tracking-tight">
+                ${plan.tema}
+              </h3>
+            </div>
+          </div>
+
+          <!-- Datos Curriculares Oficiales -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 mb-4">
+            <div class="bg-blue-50/60 border border-blue-200 border-l-4 border-l-[#15368A] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#15368A] mb-1">Competencia</div>
+              <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${plan.competencia}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#3B66B3] mb-1">Indicador de Logro</div>
+              <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${plan.indicador}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#FACC15] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#15368A] mb-1">Contenido Dosificado</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${plan.contenido}</p>
+            </div>
+          </div>
+
+          <!-- Formación Socioemocional: Habilidades Blandas y 7 Hábitos de Franklin Covey -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 mb-5 bg-slate-50/90 border border-slate-200 rounded-xl p-4">
+            <div class="bg-white border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-lg p-3.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-extrabold italic uppercase text-[#15368A] mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#3B66B3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Competencias / Habilidades Blandas a Desarrollar</span>
+              </div>
+              <ul class="space-y-1">
+                ${habilidadesHtml}
+              </ul>
+            </div>
+            ${coveyHtml}
+          </div>
+
+          <!-- Materiales Necesarios -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-5">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#15368A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+              <span>Materiales Necesarios para la Clase</span>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+              ${materialesHtml}
+            </ul>
+          </div>
+
+          <!-- Tabla de los 4 Momentos Metodológicos (55 minutos) -->
+          <div class="mb-5">
+            <h4 class="text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2.5 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FACC15] border border-[#15368A]"></span>
+              Secuencia Didáctica — 4 Momentos Metodológicos (Total: 55 Minutos)
+            </h4>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#15368A] text-white text-xs uppercase italic">
+                    <th class="py-3 px-4 font-extrabold border-r border-white/15">Momento y Tiempo</th>
+                    <th class="py-3 px-4 font-extrabold text-[#FACC15]">Desarrollo de Actividades (Teoría y Práctica)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${momentosHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bloque de Evaluación y Proyecto Asignado -->
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#15368A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span>Evaluación, Evidencia e Instrumento (Vinculación a Proyectos de 25 pts)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${evalHtml}
+            </div>
+          </div>
+
+          ${navFooterHtml}
+        </article>
+      `;
+    }
+
+    // Renderiza la barra de botones numerados en orden para cada área
+    function renderSelectorBar(areaKey) {
+      const list = areaKey === 'danza' ? planesDanza : planesTeatro;
+      const selected = areaKey === 'danza' ? state.danzaSelected : state.teatroSelected;
+      const showAll = areaKey === 'danza' ? state.danzaShowAll : state.teatroShowAll;
+      const barEl = document.getElementById(`${areaKey}-selector-bar`);
+
+      barEl.innerHTML = list.map(item => {
+        const isSelected = !showAll && item.clase === selected;
+        const isEnsayo = item.fase === 'Ensayo';
+        let btnClass = '';
+
+        if (isSelected) {
+          btnClass = 'bg-[#15368A] text-[#FACC15] border-2 border-[#15368A] shadow-sm';
+        } else if (isEnsayo) {
+          btnClass = 'bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300';
+        } else {
+          btnClass = 'bg-slate-50 hover:bg-blue-50 text-[#15368A] border border-slate-200';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${item.clase})"
+            class="p-2.5 rounded-xl text-left transition cursor-pointer flex flex-col justify-between ${btnClass}"
+          >
+            <div class="flex items-center justify-between w-full mb-0.5">
+              <span class="text-xs font-extrabold italic uppercase">Clase ${item.clase}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${isSelected ? 'bg-[#FACC15] text-[#15368A]' : (isEnsayo ? 'bg-amber-200/80 text-amber-900' : 'bg-blue-100 text-[#15368A]')}">
+                ${item.fase}
+              </span>
+            </div>
+            <span class="text-[11px] font-medium line-clamp-1 ${isSelected ? 'text-white' : 'text-slate-600'}">
+              ${item.tema}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Renderiza las tarjetas de clase de un área
+    function renderAreaPlans(areaKey) {
+      const list = areaKey === 'danza' ? planesDanza : planesTeatro;
+      const selected = areaKey === 'danza' ? state.danzaSelected : state.teatroSelected;
+      const showAll = areaKey === 'danza' ? state.danzaShowAll : state.teatroShowAll;
+      const container = document.getElementById(`${areaKey}-plan-container`);
+      const allBtn = document.getElementById(`btn-all-${areaKey}`);
+
+      renderSelectorBar(areaKey);
+
+      if (showAll) {
+        allBtn.textContent = "Ver una clase a la vez";
+        allBtn.className = "text-xs font-bold px-3 py-1.5 rounded-lg bg-[#15368A] text-[#FACC15] transition cursor-pointer";
+        container.innerHTML = list.map(p => renderLessonCard(p, list.length, false)).join('');
+      } else {
+        allBtn.textContent = `Ver todas (${list.length} clases)`;
+        allBtn.className = "text-xs font-bold px-3 py-1.5 rounded-lg border border-[#15368A] text-[#15368A] hover:bg-blue-50 transition cursor-pointer";
+        const currentPlan = list.find(p => p.clase === selected) || list[0];
+        container.innerHTML = renderLessonCard(currentPlan, list.length, true);
+      }
+    }
+
+    function selectClase(areaKey, claseNum) {
+      const max = areaKey === 'danza' ? planesDanza.length : planesTeatro.length;
+      if (claseNum < 1 || claseNum > max) return;
+
+      if (areaKey === 'danza') {
+        state.danzaSelected = claseNum;
+        state.danzaShowAll = false;
+      } else {
+        state.teatroSelected = claseNum;
+        state.teatroShowAll = false;
+      }
+      renderAreaPlans(areaKey);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleShowAll(areaKey) {
+      if (areaKey === 'danza') {
+        state.danzaShowAll = !state.danzaShowAll;
+      } else {
+        state.teatroShowAll = !state.teatroShowAll;
+      }
+      renderAreaPlans(areaKey);
+    }
+
+
+    // Renderiza la vista imprimible con todas las clases en orden, evaluación y recuperación
+    function renderPrintAllView() {
+      const printContainer = document.getElementById('print-all-container');
+      const teatroHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide">
+          SECCIÓN 1: PLANIFICACIÓN DIARIA DE TEATRO — QUINTO PRIMARIA (CLASES 1 A 14)
+        </div>
+      `;
+      const evalHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide mt-8">
+          SECCIÓN 2: DISTRIBUCIÓN DE EVALUACIÓN — TEATRO (100 PTS)
+        </div>
+      `;
+      const recHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide mt-8">
+          SECCIÓN 3: PLAN DE RECUPERACIÓN — TEATRO (25 PTS POR PROYECTO)
+        </div>
+      `;
+
+      const teatroCards = planesTeatro.map(p => renderLessonCard(p, planesTeatro.length, false)).join('');
+      const evalTeatroClone = document.getElementById('view-evaluacion-teatro').innerHTML;
+      const recTeatroClone = document.getElementById('rec-block-teatro').outerHTML;
+
+      printContainer.innerHTML = teatroHeader + teatroCards + evalHeader + evalTeatroClone + recHeader + recTeatroClone;
+    }
+
+    // Cambio de pestañas principales
+    function switchTab(tabName) {
+      const views = ['teatro', 'evaluacion-teatro', 'recuperacion', 'imprimir'];
+      views.forEach(v => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const tabEl = document.getElementById(`tab-${v}`);
+        if (v === tabName) {
+          viewEl.classList.remove('hidden');
+          tabEl.classList.remove('tab-inactive');
+          tabEl.classList.add('tab-active');
+        } else {
+          viewEl.classList.add('hidden');
+          tabEl.classList.remove('tab-active');
+          tabEl.classList.add('tab-inactive');
+        }
+      });
+    }
+
+    // Temporizador de clase para pizarra digital
+    let timerSeconds = 55 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const display = document.getElementById('timerDisplay');
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (timerSeconds <= 60 && timerSeconds > 0) {
+        display.classList.add('text-red-600');
+      } else {
+        display.classList.remove('text-red-600');
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Iniciar';
+      } else {
+        btn.textContent = 'Pausar';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Iniciar';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(minutes) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('timerToggleBtn').textContent = 'Iniciar';
+      }
+      timerSeconds = minutes * 60;
+      updateTimerDisplay();
+    }
+
+    // Pantalla completa
+    function toggleFullScreen() {
+      const btnText = document.getElementById('fullscreenText');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          btnText.textContent = 'Salir Pantalla Completa';
+        }).catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().then(() => {
+            btnText.textContent = 'Pantalla Completa';
+          }).catch(() => {});
+        }
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btnText = document.getElementById('fullscreenText');
+      if (!document.fullscreenElement) {
+        btnText.textContent = 'Pantalla Completa';
+      }
+    });
+
+    // Inicializar pizarra digital al cargar
+
+    // Inicializar pizarra digital al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAreaPlans('teatro');
+      renderPrintAllView();
+      updateTimerDisplay();
+    });
+  </script>
+</body>
+</html>
